@@ -3049,14 +3049,14 @@ body::before {
   margin-bottom: 0.15rem;
   color: #5f768d;
   font-family: Consolas, "Courier New", monospace;
-  font-size: 0.48rem;
+  font-size: 10px;
   letter-spacing: 0.1em;
 }
 
 .module-specs strong {
   color: #aabbd0;
   font-family: Consolas, "Courier New", monospace;
-  font-size: 0.57rem;
+  font-size: 12px;
   font-weight: 650;
 }
 
