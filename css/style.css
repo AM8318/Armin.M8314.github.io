@@ -1260,25 +1260,42 @@ main section[id] {
   letter-spacing: -0.08em;
 }
 
-.visual-getaway > small,
-.visual-basketball > small {
+.project-graphic-caption {
   position: absolute;
+  inset-inline: 0;
   bottom: 1.25rem;
-}
-
-.visual-getaway > small,
-.visual-basketball > small,
-.event-cover-caption > small {
-  color: #6b8197;
+  width: 100%;
+  margin: 0;
   font-family: Consolas, "Courier New", monospace;
-  font-size: 0.52rem;
-  letter-spacing: 0.13em;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 25.5px;
+  letter-spacing: 2.145px;
+  color: rgb(107, 129, 151);
+  opacity: 1;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
 }
 
-.visual-basketball > small,
-.event-cover-caption > small {
-  font-size: clamp(0.875rem, 4.2vw, 1.03125rem);
-  white-space: nowrap;
+@media (max-width: 1279.98px) {
+  .project-graphic-caption {
+    line-height: 1.7;
+    letter-spacing: 0.13em;
+  }
+}
+
+/* Fit the longest caption in each project grid layout. */
+@media (max-width: 1199.98px) {
+  .project-graphic-caption { font-size: min(15px, 1.5vw); }
+}
+
+@media (max-width: 991.98px) {
+  .project-graphic-caption { font-size: min(15px, 1.94vw); }
+}
+
+@media (max-width: 767.98px) {
+  .project-graphic-caption { font-size: min(15px, 3.5vw); }
 }
 
 .network-map {
@@ -1384,18 +1401,6 @@ main section[id] {
 
 .project-event-booking {
   --event-content-inset: 1.5rem;
-}
-
-.event-cover-caption {
-  position: absolute;
-  inset-inline: 0;
-  /* Keep the existing cover baseline above the content padding and cover border. */
-  bottom: calc(100% + var(--event-content-inset) + 1px + 1.25rem);
-  text-align: left;
-}
-
-.event-cover-caption > small {
-  display: block;
 }
 
 .project-event-booking > .project-content {
