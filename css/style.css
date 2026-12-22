@@ -1374,6 +1374,21 @@ main section[id] {
   filter: drop-shadow(0 0 4px rgba(43, 216, 247, 0.28));
 }
 
+.visual-getaway > .project-game-art {
+  transform: scale(1.12);
+  transform-origin: center;
+}
+
+/* Preserve the existing line weights while enlarging the inner artwork. */
+.getaway-artwork {
+  stroke-width: calc(1.8 / 1.15);
+}
+
+.project-game-art .getaway-artwork .game-art-muted,
+.project-game-art .getaway-artwork .game-art-shot {
+  stroke-width: calc(1.4 / 1.15);
+}
+
 .project-game-art .game-art-accent,
 .project-game-art .game-art-motion {
   stroke: var(--cyan);
