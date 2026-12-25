@@ -9,6 +9,96 @@
 document.documentElement.classList.add("js");
 
 document.addEventListener("DOMContentLoaded", () => {
+  const contactForm = document.querySelector("#contact-form");
+  if (contactForm) {
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    const submitLabel = submitButton.textContent;
+    const progress = contactForm.querySelector("#contact-progress");
+    const result = contactForm.querySelector(".contact-result");
+    const textFields = [contactForm.elements.fullName, contactForm.elements.message];
+
+    const showResult = (state, heading, message) => {
+      result.dataset.state = state;
+      result.querySelector(".contact-result-icon").textContent = state === "success" ? "✓" : "!";
+      result.querySelector("h3").textContent = heading;
+      result.querySelector("p").textContent = message;
+      result.hidden = false;
+
+      // Keep feedback in view unless the visitor has left the form.
+      const bounds = contactForm.getBoundingClientRect();
+      if (bounds.top < window.innerHeight && bounds.bottom > 0) {
+        result.scrollIntoView({ block: "nearest" });
+      }
+    };
+
+    const showUnconfirmed = () => showResult(
+      "error",
+      "Delivery Unconfirmed",
+      "Your message may have been received, but I couldn't confirm delivery. Your entries are still here. Please check before sending again."
+    );
+
+    for (const field of textFields) {
+      field.addEventListener("input", () => field.setCustomValidity(""));
+    }
+
+    contactForm.addEventListener("input", () => {
+      result.hidden = true;
+    });
+
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (submitButton.disabled) return;
+
+      for (const field of textFields) {
+        if (!field.value.trim()) {
+          field.setCustomValidity("Please enter more than just spaces.");
+          field.reportValidity();
+          return;
+        }
+      }
+
+      const body = new URLSearchParams(new FormData(contactForm));
+      body.set("responseMode", "json");
+      result.hidden = true;
+      progress.textContent = "Sending...";
+      submitButton.textContent = "Sending...";
+      for (const control of contactForm.elements) control.disabled = true;
+
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 30000);
+      try {
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body,
+          signal: controller.signal
+        });
+        const data = await response.json();
+
+        if (response.ok && data?.ok === true && !("probe" in data)) {
+          contactForm.reset();
+          showResult(
+            "success",
+            "Message Sent Successfully",
+            "Thank you for reaching out! Your message has been received. I'll get back to you soon."
+          );
+        } else if (data?.ok === false) {
+          const reason = typeof data.text === "string" ? data.text.trim() : "";
+          showResult("error", "Message Not Sent", reason || "Please review your entries and try again.");
+        } else {
+          showUnconfirmed();
+        }
+      } catch {
+        // The backend may already have saved the message. Never retry automatically.
+        showUnconfirmed();
+      } finally {
+        window.clearTimeout(timeout);
+        progress.textContent = "";
+        submitButton.textContent = submitLabel;
+        for (const control of contactForm.elements) control.disabled = false;
+      }
+    });
+  }
+
   const getawayLightbox = document.querySelector("#getaway-lightbox");
   if (getawayLightbox) {
     const lightboxImage = getawayLightbox.querySelector(".getaway-lightbox-image");

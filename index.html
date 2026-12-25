@@ -10,23 +10,25 @@
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#07111f">
 
-  <!-- Replace this placeholder after the portfolio is published. -->
-  <meta property="og:url" content="[Add public URL]">
+  <meta property="og:url" content="https://am8318.github.io/Armin.M8314.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Armin Moallemi | Computer Science Co-op Candidate">
   <meta property="og:description" content="Explore Armin's software projects, technical skills, website experience, education, volunteering, and professional background.">
-  <meta property="og:image" content="assets/images/social-preview.png">
-  <meta property="og:image:alt" content="Dark cybersecurity-inspired portfolio preview for Armin Moallemi">
+  <meta property="og:image" content="https://am8318.github.io/Armin.M8314.github.io/assets/images/social-preview.png?v=8b7d0ed7">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Armin Moallemi, Computer Science Co-op Candidate. Contact via Portfolio.">
   <meta property="og:locale" content="en_CA">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Armin Moallemi | Computer Science Co-op Candidate">
   <meta name="twitter:description" content="Computer Science, software development, technical projects, website management, and community involvement.">
-  <meta name="twitter:image" content="assets/images/social-preview.png">
+  <meta name="twitter:image" content="https://am8318.github.io/Armin.M8314.github.io/assets/images/social-preview.png?v=8b7d0ed7">
+  <meta name="twitter:image:alt" content="Armin Moallemi, Computer Science Co-op Candidate. Contact via Portfolio.">
 
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-  <link rel="stylesheet" href="css/style.css?v=project-captions-2">
+  <link rel="stylesheet" href="css/style.css?v=contact-2">
 
   <!-- Structured data is limited to known public profile information. -->
   <script type="application/ld+json">
@@ -979,10 +981,55 @@
             <p class="contact-command">&gt; establish_connection --professional</p>
             <p class="terminal-label"><span class="status-pulse" aria-hidden="true"></span> SECURE COMMUNICATION // CHANNEL OPEN</p>
             <h2 id="contact-title">Ready to learn, contribute, and grow with the right team.</h2>
-            <p>For co-op opportunities, early-career technical roles, academic collaboration, or professional networking, reach out via LinkedIn or GitHub.</p>
+            <p>I’d love to hear about co-op opportunities, early-career roles, and projects we could work on together. Send a message or connect with me below.</p>
           </div>
+          <form class="contact-form" id="contact-form" aria-label="Send a message"
+                action="https://script.google.com/macros/s/AKfycbx6y9zmIvDd-fKaFN7eIiWqO7eGLydWaFNO-x8ivX40KovojFkwvIzQB_uzLOpKP4U3Ew/exec"
+                method="post" enctype="application/x-www-form-urlencoded">
+            <div>
+              <label for="contact-name">Full name</label>
+              <input id="contact-name" name="fullName" type="text" autocomplete="name" required maxlength="100">
+            </div>
+            <div>
+              <label for="contact-email">Email address</label>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254">
+            </div>
+            <div>
+              <label for="contact-company">Company <span>(optional)</span></label>
+              <input id="contact-company" name="company" type="text" autocomplete="organization" maxlength="120">
+            </div>
+            <div>
+              <label for="contact-subject">Subject</label>
+              <select id="contact-subject" name="subject" required>
+                <option value="" disabled selected>Select a subject</option>
+                <option>Job / Co-op Opportunity</option>
+                <option>Project Collaboration</option>
+                <option>Professional Networking</option>
+                <option>General Inquiry</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="contact-message">Message <span>(4,000 characters max)</span></label>
+              <textarea id="contact-message" name="message" rows="4" required maxlength="4000"></textarea>
+            </div>
+            <input type="text" name="website" hidden autocomplete="off" tabindex="-1">
+            <p id="contact-privacy">I’ll use the information you share to respond to your inquiry.</p>
+            <div>
+              <button type="submit" aria-describedby="contact-privacy">Send Message</button>
+              <div role="status" aria-atomic="true">
+                <span class="visually-hidden" id="contact-progress"></span>
+                <div class="contact-result" hidden>
+                  <span class="contact-result-icon" aria-hidden="true"></span>
+                  <div>
+                    <h3></h3>
+                    <p></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
           <div class="contact-links">
-            
             <a href="https://www.linkedin.com/in/armin-moallemi-43057739b" target="_blank" rel="noopener noreferrer">
               <span class="contact-icon" aria-hidden="true">in</span>
               <span><small>OPEN LINKEDIN PROFILE</small><strong>Connect with Armin</strong></span>
@@ -1029,7 +1076,7 @@
     <img class="getaway-lightbox-image" alt="">
   </dialog>
 
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=contact-2"></script>
   <script>
     // Project query links are independent of the portfolio enhancement script.
     (() => {
