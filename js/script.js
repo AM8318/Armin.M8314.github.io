@@ -2,7 +2,7 @@
  * Progressive enhancements for the portfolio:
  * - lightweight cybersecurity symbol field in the hero
  * - restrained reveal-on-scroll transitions
- * - active navigation state and mobile menu management
+ * - homepage section tracking and mobile menu management
  * - persistent header/back-to-top state
  */
 
@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const showResult = (state, heading, message) => {
       result.dataset.state = state;
       result.querySelector(".contact-result-icon").textContent = state === "success" ? "✓" : "!";
-      result.querySelector("h3").textContent = heading;
+      result.querySelector("h2").textContent = heading;
       result.querySelector("p").textContent = message;
       result.hidden = false;
 
@@ -111,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
         imageTrigger = button;
         lightboxImage.src = image.currentSrc || image.src;
         lightboxImage.alt = image.alt;
-        lightboxTitle.textContent = button.closest(".getaway-stage").querySelector("h4").textContent;
+        lightboxTitle.textContent = button.closest(".getaway-stage").querySelector("h3").textContent;
         getawayLightbox.showModal();
         document.body.classList.add("getaway-lightbox-open");
       });
@@ -135,7 +135,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const header = document.querySelector("#site-header");
   const mobileNav = document.querySelector("#primaryNav");
   const navLinks = [...document.querySelectorAll(".navbar .nav-link")];
-  const sections = [...document.querySelectorAll("main section[id]")];
   const allRevealItems = [...document.querySelectorAll(".reveal")];
   const heroRevealItems = allRevealItems.filter((item) => item.closest("#home"));
   const scrollRevealItems = allRevealItems.filter((item) => !item.closest("#home"));
@@ -228,14 +227,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   createCyberParticles();
 
-  // Re-apply direct section links after layout so fixed navigation never obscures the target.
-  if (window.location.hash) {
-    window.requestAnimationFrame(() => {
-      const directTarget = document.querySelector(window.location.hash);
-      directTarget?.scrollIntoView({ block: "start", behavior: "auto" });
-    });
-  }
-
   // Rebuild only when crossing a responsive particle-count breakpoint.
   let particleMode = window.innerWidth < 576 ? "mobile" : window.innerWidth < 992 ? "tablet" : "desktop";
   let resizeTimer;
@@ -253,13 +244,44 @@ document.addEventListener("DOMContentLoaded", () => {
     { passive: true }
   );
 
+  // Let native anchors handle scrolling, keyboard focus and history. Projects
+  // stays a page link, but also represents the featured cards on the homepage.
+  const destinations = document.getElementById("home")
+    ? navLinks.map(link => ({
+        link,
+        section: document.getElementById(link.dataset.section || link.hash.slice(1))
+      }))
+    : [];
+  let currentLink = document.querySelector(".nav-link.active");
+
+  const updateCurrentSection = () => {
+    if (!destinations.length) return;
+    const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+    const readingLine = Math.max(95, window.innerHeight * 0.25);
+    const current = atEnd
+      ? destinations.at(-1)
+      : destinations.findLast(({ section }) => section.getBoundingClientRect().top <= readingLine);
+    if (!current || current.link === currentLink) return;
+    currentLink.classList.remove("active");
+    currentLink.removeAttribute("aria-current");
+    currentLink = current.link;
+    currentLink.classList.add("active");
+    currentLink.setAttribute("aria-current", "location");
+  };
+
   // Header and utility-control states share one passive scroll listener.
   const updateScrollState = () => {
+    updateCurrentSection();
     header?.classList.toggle("is-scrolled", window.scrollY > 24);
     backToTop?.classList.toggle("is-visible", window.scrollY > 700);
   };
 
   updateScrollState();
+  window.addEventListener("pageshow", () => {
+    if (destinations.length) document.documentElement.classList.add("home-ready");
+    updateScrollState();
+  });
+  window.addEventListener("resize", updateCurrentSection, { passive: true });
   window.addEventListener("scroll", updateScrollState, { passive: true });
 
   // Hero content receives its existing load reveal once and is never reset by scrolling.
@@ -323,35 +345,19 @@ document.addEventListener("DOMContentLoaded", () => {
     initializeRevealObserver();
   });
 
-  // Track the section occupying the central reading area.
-  if ("IntersectionObserver" in window) {
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
+  // Keep keyboard users out of covered content while the mobile menu is open.
+  const closeMenu = () => {
+    if (!mobileNav?.classList.contains("show") || !window.bootstrap) return;
+    bootstrap.Collapse.getOrCreateInstance(mobileNav).hide();
+  };
 
-          navLinks.forEach((link) => {
-            const isCurrent = link.getAttribute("href") === `#${entry.target.id}`;
-            link.classList.toggle("active", isCurrent);
-            if (isCurrent) {
-              link.setAttribute("aria-current", "page");
-            } else {
-              link.removeAttribute("aria-current");
-            }
-          });
-        });
-      },
-      { rootMargin: "-34% 0px -58% 0px", threshold: 0 }
-    );
-
-    sections.forEach((section) => sectionObserver.observe(section));
-  }
-
-  // Collapse the Bootstrap navigation after a mobile destination is chosen.
-  navLinks.forEach((link) => {
-    link.addEventListener("click", () => {
-      if (!mobileNav?.classList.contains("show") || typeof bootstrap === "undefined") return;
-      bootstrap.Collapse.getOrCreateInstance(mobileNav).hide();
-    });
+  header.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  header?.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !mobileNav.classList.contains("show")) return;
+    closeMenu();
+    header.querySelector(".navbar-toggler").focus();
+  });
+  document.addEventListener("focusin", event => {
+    if (!header.contains(event.target)) closeMenu();
   });
 });

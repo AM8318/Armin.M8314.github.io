@@ -33,11 +33,20 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 78px;
+  scroll-behavior: auto;
+}
+
+/* Direct arrivals jump to their target. In-page navigation scrolls smoothly. */
+html.home-ready,
+html:has(#main-content:target) {
+  scroll-behavior: smooth;
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
   margin: 0;
   overflow-x: hidden;
   color: var(--text);
@@ -102,13 +111,20 @@ a {
   top: 0;
 }
 
-.section-space {
-  position: relative;
-  padding: clamp(5.5rem, 8vw, 8rem) 0;
+/* Only the standalone archive needs extra space for the fixed navigation. */
+main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-main section[id] {
-  scroll-margin-top: 74px;
+.section-space {
+  position: relative;
+  padding: clamp(2.75rem, 4.5vw, 4.5rem) 0;
+}
+
+#projects {
+  padding-top: calc(78px + clamp(2rem, 4vw, 4rem));
 }
 
 .dark-section {
@@ -137,7 +153,7 @@ main section[id] {
 
 .section-intro {
   max-width: 820px;
-  margin-bottom: 3.5rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.8rem);
 }
 
 .section-intro > p {
@@ -365,6 +381,14 @@ main section[id] {
 
 .navbar .nav-link.active::after {
   transform: scaleX(1);
+}
+
+.navbar .nav-link:focus-visible,
+.navbar-toggler:focus-visible,
+.featured-heading .btn:focus-visible,
+.hero .btn:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
 }
 
 .navbar-toggler {
@@ -749,7 +773,8 @@ main section[id] {
   gap: 0.65rem;
 }
 
-.hero-actions .btn {
+.hero-actions .btn,
+.featured-heading .btn {
   display: inline-flex;
   min-height: 48px;
   align-items: center;
@@ -762,7 +787,8 @@ main section[id] {
   transition: border-color var(--transition), background var(--transition), color var(--transition);
 }
 
-.hero-actions svg {
+.hero-actions svg,
+.featured-heading svg {
   width: 17px;
   fill: currentColor;
 }
@@ -1190,7 +1216,98 @@ main section[id] {
   color: var(--cyan);
 }
 
-/* Projects */
+/* Homepage project selection */
+.featured-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: clamp(1.75rem, 3vw, 2.8rem);
+}
+
+.featured-heading .btn {
+  padding-inline: 1.4rem;
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--bg);
+  font-size: 0.9rem;
+}
+
+.featured-heading .btn:hover {
+  background: var(--cyan-soft);
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.featured-grid .project-card {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.featured-grid .project-visual {
+  min-height: 0;
+  height: clamp(8rem, 12vw, 11rem);
+}
+
+.featured-grid .project-visual svg {
+  width: 72%;
+  max-height: 86%;
+}
+
+.featured-grid .project-content {
+  flex: 1;
+  padding: clamp(1rem, 1.7vw, 1.5rem);
+}
+
+.featured-grid h3 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.15rem, 1.7vw, 1.5rem);
+  font-weight: 720;
+  text-wrap: balance;
+}
+
+.featured-grid .tech-tags {
+  margin-top: auto;
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  min-height: 2.5rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.project-link:hover {
+  color: var(--cyan-soft);
+  text-decoration: underline;
+}
+
+.project-link span[aria-hidden] {
+  font-size: 1.25rem;
+}
+
+@media (max-width: 767.98px) {
+  .featured-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .featured-heading .btn {
+    width: 100%;
+  }
+}
+
+/* Project archive */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1529,7 +1646,7 @@ main section[id] {
   color: var(--cyan);
 }
 
-.project-card h3 {
+.project-card h2 {
   margin: 0 0 0.2rem;
   color: var(--text);
   font-size: clamp(1.25rem, 2vw, 1.7rem);
@@ -1565,10 +1682,21 @@ main section[id] {
 
 .project-gameplay {
   margin: 0 0 1.1rem;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 1rem;
 }
 
-.project-gameplay h4 {
+/* Distinguish a linked entry or demo when several share a row. */
+.project-card:target {
+  border-color: var(--cyan);
+  scroll-margin-top: 1rem;
+}
+.project-gameplay:target,
+.getaway-stage:target {
+  outline: 1px solid var(--cyan);
+  outline-offset: 0.5rem;
+}
+
+.project-gameplay h3 {
   margin: 0 0 0.75rem;
   color: var(--text);
   font-size: 1.05rem;
@@ -1615,7 +1743,7 @@ main section[id] {
   letter-spacing: 0.06em;
 }
 
-.getaway-stage h4 {
+.getaway-stage h3 {
   margin: 0 0 1rem;
   color: var(--text);
   font-size: 1.05rem;
@@ -2070,7 +2198,7 @@ body.getaway-lightbox-open {
   line-height: 1;
 }
 
-.contact-result h3 {
+.contact-result h2 {
   margin: 0 0 0.35rem;
   color: var(--text);
   font-size: 1rem;
@@ -2216,6 +2344,7 @@ body.getaway-lightbox-open {
   color: var(--text);
   background: rgba(6, 13, 24, 0.92);
   box-shadow: var(--shadow);
+  visibility: hidden;
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
@@ -2223,6 +2352,7 @@ body.getaway-lightbox-open {
 }
 
 .back-to-top.is-visible {
+  visibility: visible;
   opacity: 1;
   pointer-events: auto;
   transform: translateY(0);
@@ -2258,9 +2388,19 @@ body.getaway-lightbox-open {
     transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.js main section:not(#home) .reveal:focus-within,
 .js main section:not(#home) .reveal.is-visible {
+  opacity: 1;
   transform: translateY(0);
   transition-duration: 650ms;
+}
+
+/* A fragment must stay aligned while surrounding cards animate. */
+.js main section:not(#home) .reveal:target,
+.js main section:not(#home) .reveal:has(:target) {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 .js .reveal.is-visible.reveal-delay-sm {
@@ -2271,8 +2411,33 @@ body.getaway-lightbox-open {
   transition-delay: 150ms;
 }
 
+/* Keep all page links available when Bootstrap cannot run without scripts. */
+@media (scripting: none) and (max-width: 1199.98px) {
+  .site-header {
+    position: static;
+  }
+
+  .navbar-toggler {
+    display: none;
+  }
+
+  .navbar-collapse.collapse {
+    display: block;
+  }
+
+  .navbar-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  }
+}
+
 /* Responsive layout */
 @media (max-width: 1199.98px) {
+  .navbar-collapse.show {
+    max-height: calc(100dvh - 6rem);
+    overflow-y: auto;
+  }
+
   .navbar-collapse {
     margin: 0.65rem 0 1rem;
     padding: 1rem;
@@ -2490,8 +2655,8 @@ body.getaway-lightbox-open {
     --rail-travel: 195px;
   }
 
-  .section-space {
-    padding: 4.6rem 0;
+  #projects {
+    padding-top: calc(70px + 1.75rem);
   }
 
   .section-title {
@@ -3211,6 +3376,11 @@ body::before {
 .volunteer-card {
   position: relative;
   counter-increment: activity-record;
+}
+
+.education-top .credential-badge,
+.volunteer-card > div:last-child::before {
+  margin-right: 0.65rem;
 }
 
 .volunteer-card > div:last-child::before {

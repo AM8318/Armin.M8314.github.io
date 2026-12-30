@@ -1,6 +1,6 @@
 # Armin Moallemi — Cybersecurity-Inspired Portfolio
 
-A production-ready, responsive one-page portfolio for Armin Moallemi, a Toronto Metropolitan University Computer Science co-op student. The interface uses a restrained cybersecurity visual language with subtle dashboard influences while keeping the content clear and appropriate for recruiters, co-op employers, academic contacts, and industry professionals.
+A responsive hybrid portfolio for Armin Moallemi, a Toronto Metropolitan University Computer Science co-op student. The interface uses a restrained cybersecurity visual language with subtle dashboard influences while keeping the content clear and appropriate for recruiters, co-op employers, academic contacts, and industry professionals.
 
 ## Features
 
@@ -10,9 +10,9 @@ A production-ready, responsive one-page portfolio for Armin Moallemi, a Toronto 
 - Lightweight hero animation with layered digital cloud formations, animated network paths, and drifting security/technology symbols
 - Reduced particle count on mobile
 - Full `prefers-reduced-motion` support
-- Responsive Bootstrap navigation with active-section tracking
+- Responsive Bootstrap navigation with active section and page indicators
 - Accessible focus states, skip navigation, semantic landmarks, and descriptive image text
-- Supplied email, LinkedIn, and GitHub destinations
+- Contact form, LinkedIn and GitHub links
 - Secure project modules, system-event timelines, and credential record badges without invented project links
 - Search, answer-engine, local-context, structured-data, and social-sharing metadata
 
@@ -24,28 +24,21 @@ A production-ready, responsive one-page portfolio for Armin Moallemi, a Toronto 
 - Vanilla JavaScript
 - Inline SVG symbols
 
-There is no framework, build process, backend, database, jQuery dependency, animation library, or paid service.
+The site is static and has no build step. The contact form posts to the existing Google Apps Script endpoint for Google Sheets storage and Gmail notifications. Its backend is managed separately.
 
-## File structure
+## Site structure
 
-```text
-/
-├── .gitignore
-├── index.html
-├── README.md
-├── css/
-│   └── style.css
-├── js/
-│   └── script.js
-└── assets/
-    ├── images/
-    │   ├── armin-moallemi-portrait.jpg
-    │   └── social-preview.png
-    └── icons/
-        └── favicon.svg
-```
+- `index.html` contains the hero, About, Skills, Experience, Featured Projects, Volunteer, Education, Awards and Contact. The three compact cards in `#featured-projects` link to full entries in the archive.
+- `projects.html` contains all seven academic projects, including their artwork, demonstrations and image viewer. Give each entry a stable, unique article ID.
+- `about.html`, `skills.html`, `experience.html`, `volunteer.html`, `education.html`, `awards.html` and `contact.html` redirect to the homepage. Edit the corresponding sections in `index.html`.
 
-Keep original workshop/source documents out of the published repository. The included `.gitignore` excludes the supplied root-level source files; the optimized deployment copies live under `assets/`. If a private source file was already committed previously, remove it from Git tracking before publishing.
+Both main documents share `css/style.css` and `js/script.js`. Images, icons and project media live in `assets/`. Keep header and footer markup consistent. Use local fragment links on Home and `index.html#...` links in the archive. Projects always opens `projects.html`. On Home, the active link follows the visible section and uses `aria-current="location"`. In the archive, Projects has `aria-current="page"`.
+
+### Shared links
+
+Keep the five files in `projects/` at their existing paths. Each redirects to its demo in `projects.html` and includes a plain link for visitors without JavaScript. The homepage and Projects page load `js/legacy-links.js` to handle previous `?project=` links. Homepage sections such as `#education` use native anchors. The legacy `#projects` link still opens the full archive. Demo fragments such as `#development-vision` open their original targets there. An explicit fragment takes precedence over a project query.
+
+Keep demo IDs stable. When moving a destination, update the matching redirect, fallback link and legacy query mapping together. Use relative paths for local links, scripts and media so they work under the repository subdirectory.
 
 ## Run locally
 
@@ -65,32 +58,13 @@ http://localhost:8000
 
 An internet connection is needed for the Bootstrap CDN. All project-specific files use relative paths and work from a GitHub Pages repository subpath.
 
-## Placeholders requiring input
-
-The following information was not supplied and has not been invented:
-
-- `[Add public URL]` — currently used in `og:url`; replace after deployment.
-- `[Add project image]` — add only when a real screenshot or project image is available.
-- `[Confirm whether to display phone number]` — the phone number is intentionally omitted from the public page.
-
-Project cards intentionally omit action controls until verified project-specific destinations are available.
+Mock the form request and block external submissions during local tests. The live endpoint can save messages and send notifications even when the page runs on localhost.
 
 ## Update content
 
-### Personal details and section content
+Edit the corresponding page. Keep dates inside `<time>` elements and maintain the existing heading order. When updating public profile details, check the title, description, social metadata, home page JSON-LD, footer and contact links.
 
-Edit the appropriate semantic section in `index.html`. Keep dates inside `<time>` elements and maintain the existing heading order.
-
-When changing name, email, location, education, LinkedIn/GitHub profile URLs, or knowledge areas, also update:
-
-- Page title and meta description
-- Open Graph and Twitter/X metadata
-- JSON-LD structured data
-- Footer and contact links
-
-### Keep private documents private
-
-No résumé file or public résumé link is included in the deployable site. Keep private source documents outside the `assets/` tree and covered by `.gitignore` so they are not published with the portfolio.
+Keep private documents and personal addresses out of the published repository. Use the contact form for inquiries.
 
 ### Replace the portrait
 
@@ -126,7 +100,7 @@ Do not use `href="#"` for missing destinations.
 
 ### Add a new project
 
-1. Copy an existing `.project-card` article.
+1. Copy an existing `.project-card` article in `projects.html` and update the project count.
 2. Update the title, course/context, dates, objective, contributions, and supported technologies.
 3. Add only verified repository, demo, document, or screenshot destinations.
 4. Keep the project inside `.project-grid` so the responsive layout is preserved.
@@ -173,31 +147,9 @@ CSS variables assigned in `createCyberParticles()` control:
 
 The `cyber-drift` keyframes are in `css/style.css`. Keep opacity low and movement slow so content remains readable. Do not remove the reduced-motion media query.
 
-## Deploy free with GitHub Pages
+## GitHub Pages metadata
 
-1. Create a GitHub repository.
-2. Upload the project so `index.html` is in the repository root.
-3. Commit and push to the `main` branch.
-4. Open **Settings → Pages** in the repository.
-5. Under **Build and deployment**, choose **Deploy from a branch**.
-6. Select `main` and `/ (root)`.
-7. Save and wait for GitHub to publish the site.
-8. Copy the final Pages address.
-9. Replace `[Add public URL]` in the Open Graph metadata.
-10. Change `og:image` and `twitter:image` to the absolute URL of `assets/images/social-preview.png`.
-11. Add a canonical link in `<head>`:
-
-```html
-<link rel="canonical" href="YOUR_PUBLIC_URL">
-```
-
-12. Test every navigation, email, LinkedIn, and GitHub link on the published site.
-
-A project-site URL normally looks like:
-
-```text
-https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/
-```
+Canonical and social URLs use `https://am8318.github.io/Armin.M8314.github.io/`. Keep the absolute preview image URL and its version consistent across all main and project redirect pages. Update the version if the image changes.
 
 ## Accessibility considerations
 
@@ -219,7 +171,7 @@ Keyboard-test with Tab, Shift+Tab, Enter, Space, and Escape.
 ## Performance considerations
 
 - Only Bootstrap is loaded externally
-- No video, GIF, web font, icon font, or animation library
+- Project videos use native controls and preload metadata on the Projects page
 - Cybersecurity icons reuse inline SVG symbols
 - Particle counts are limited and reduced on mobile
 - Animation uses transforms and opacity
@@ -244,8 +196,8 @@ Verify:
 - Animated symbols stay behind content
 - Mobile shows fewer animated elements
 - Reduced-motion mode removes moving background effects
-- All nine navigation destinations work
-- Email, LinkedIn, and GitHub links open correctly
+- All nine navigation destinations, five shared project URLs and legacy links work
+- Contact, LinkedIn and GitHub links open correctly
 - No private résumé file or résumé link is present in the published output
 - No console errors or missing asset requests
 - Social preview remains 1200 × 630 after visual changes
